@@ -1,0 +1,173 @@
+/* ======================================================
+   RESET
+====================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* ======================================================
+   PAGE LAYOUT
+====================================================== */
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+/* ======================================================
+   HEADER (NO BOX, CLEAN)
+====================================================== */
+.title {
+  padding: 28px 40px 16px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+}
+
+/* Subheading */
+.title::after {
+  content: "Upload an image to identify the flower species";
+  display: block;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+/* ======================================================
+   MAIN CONTENT GRID
+====================================================== */
+.image-result-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  height: 100%;
+}
+
+/* ======================================================
+   IMAGE PREVIEW AREA (REDUCED, CLEAN)
+====================================================== */
+.image-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 40px;
+}
+
+/* Placeholder text */
+.image-box::after {
+  content: "IMAGE PREVIEW";
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: #9ca3af;
+}
+
+.image-box.has-image::after {
+  display: none;
+}
+
+/* Image scaling — reduced but sharp */
+.preview {
+  max-width: 70%;
+  max-height: 70%;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+/* ======================================================
+   RIGHT PANEL (CONTROL + RESULT)
+====================================================== */
+.button-column {
+  padding: 32px;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+.btn {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+}
+
+.btn:hover {
+  border-color: #2563eb;
+}
+
+.choose-btn input {
+  display: none;
+}
+
+.predict-btn {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.predict-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ======================================================
+   RESULT
+====================================================== */
+.result {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.result h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #16a34a;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+@media (max-width: 900px) {
+  .image-result-section {
+    grid-template-columns: 1fr;
+  }
+
+  .image-box {
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .preview {
+    max-width: 85%;
+    max-height: 85%;
+  }
+}
